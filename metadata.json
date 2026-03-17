@@ -1,0 +1,5 @@
+{
+  "name": "Telegram Flix",
+  "description": "Um aplicativo web para assistir aos seus filmes salvos no Telegram.",
+  "requestFramePermissions": []
+}
