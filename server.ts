@@ -244,8 +244,12 @@ app.get('/api/stream', async (req, res) => {
       return res.status(400).send('Not a valid document');
     }
 
-    if (!fileName.toLowerCase().endsWith('.mp4')) {
-      return res.status(415).send('Only MP4 videos are supported');
+    // List of common video formats we allow
+    const allowedExtensions = ['.mp4', '.mkv', '.avi', '.mov', '.webm'];
+    const isSupported = allowedExtensions.some(ext => fileName.toLowerCase().endsWith(ext));
+    
+    if (!isSupported && !mimeType.startsWith('video/')) {
+      return res.status(415).send('Formato de vídeo não suportado diretamente pelo navegador');
     }
 
     const range = req.headers.range;

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Film, LogIn, MessageCircle, Play, ArrowLeft, Search, LogOut, ChevronRight, Info, Star } from 'lucide-react';
+import { Film, LogIn, MessageCircle, Play, ArrowLeft, Search, LogOut, ChevronRight, Info, Star, Download } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 interface Chat {
@@ -336,24 +336,44 @@ export default function App() {
         <motion.header 
           initial={{ y: -50 }}
           animate={{ y: 0 }}
-          className="p-4 bg-gradient-to-b from-black/80 to-transparent absolute top-0 left-0 right-0 z-50 flex items-center gap-4 border-b border-white/5 backdrop-blur-sm"
+          className="p-4 bg-zinc-950/80 absolute top-0 left-0 right-0 z-50 flex items-center justify-between border-b border-zinc-800/50 backdrop-blur-xl"
         >
-          <button 
-            onClick={() => setPlayingVideo(null)}
-            className="p-2 hover:bg-white/10 rounded-full transition-colors flex items-center justify-center"
-          >
-            <ArrowLeft size={24} />
-          </button>
-          <div>
-            <h1 className="text-lg font-bold truncate max-w-md">{playingVideo.fileName || 'Video Player'}</h1>
-            <p className="text-xs text-zinc-400">{selectedChat.title}</p>
+          <div className="flex items-center gap-4">
+            <button 
+              onClick={() => setPlayingVideo(null)}
+              className="p-2 hover:bg-white/10 rounded-full transition-colors flex items-center justify-center"
+            >
+              <ArrowLeft size={24} />
+            </button>
+            <div className="max-w-[200px] sm:max-w-md">
+              <h1 className="text-sm sm:text-lg font-bold truncate">{playingVideo.fileName || 'Video Player'}</h1>
+              <p className="text-[10px] text-zinc-400">
+                {playingVideo.fileName?.toLowerCase().endsWith('.mkv') 
+                  ? "Formato MKV - Se não rodar, use o botão ao lado ⮕" 
+                  : selectedChat.title}
+              </p>
+            </div>
+          </div>
+          
+          <div className="flex items-center gap-2">
+            <a 
+              href={`/api/stream?session=${encodeURIComponent(session!)}&apiId=${apiId}&apiHash=${apiHash}&chatId=${selectedChat.id}&messageId=${playingVideo.id}`}
+              download={playingVideo.fileName}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-[10px] sm:text-xs font-bold rounded-lg transition-all flex items-center gap-2 shadow-lg shadow-indigo-500/20"
+            >
+              <Download size={14} />
+              <span className="hidden sm:inline">BAIXAR / ABRIR NO VLC</span>
+              <span className="sm:hidden">BAIXAR</span>
+            </a>
           </div>
         </motion.header>
-        <main className="flex-1 flex flex-col items-center justify-center relative">
+        <main className="flex-1 flex flex-col items-center justify-center relative bg-black">
           <video 
             controls 
             autoPlay 
-            className="w-full h-full max-h-[90vh] object-contain shadow-2xl"
+            className="w-full h-full max-h-[85vh] object-contain shadow-2xl"
             src={`/api/stream?session=${encodeURIComponent(session!)}&apiId=${apiId}&apiHash=${apiHash}&chatId=${selectedChat.id}&messageId=${playingVideo.id}`}
           />
         </main>
