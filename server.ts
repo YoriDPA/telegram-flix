@@ -12,6 +12,13 @@ const PORT = Number(process.env.PORT) || 3001;
 app.use(cors({
   exposedHeaders: ['Content-Range', 'Accept-Ranges', 'Content-Length', 'Content-Type', 'Content-Disposition'],
 }));
+app.get('/api/config', (req, res) => {
+  res.json({
+    apiId: process.env.TG_API_ID || '',
+    apiHash: process.env.TG_API_HASH || ''
+  });
+});
+
 app.use(express.json());
 
 // In-memory cache for Telegram clients

@@ -174,6 +174,16 @@ export default function App() {
   const [password, setPassword] = useState('');
   const [step, setStep] = useState<'phone' | 'code' | 'password' | 'logged_in'>('phone');
   
+  useEffect(() => {
+    fetch('/api/config')
+      .then(res => res.json())
+      .then(data => {
+        if (data.apiId && !apiId) setApiId(data.apiId);
+        if (data.apiHash && !apiHash) setApiHash(data.apiHash);
+      })
+      .catch(err => console.error('Config error:', err));
+  }, []);
+
   const [chats, setChats] = useState<Chat[]>([]);
   const [selectedChat, setSelectedChat] = useState<Chat | null>(null);
   const [videos, setVideos] = useState<Video[]>([]);
